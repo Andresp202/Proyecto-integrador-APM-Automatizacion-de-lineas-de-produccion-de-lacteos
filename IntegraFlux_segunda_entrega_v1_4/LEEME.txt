@@ -1,0 +1,5 @@
+INTEGRAFLUX — Borrador de segunda entrega
+
+Extraer todo el ZIP y abrir index.html en el navegador. Mantener assets y documentos junto al HTML.
+No sustituye todavía la versión publicada. Para editar, buscar el comentario Entrega final: bloques editables en index.html. Los estados En desarrollo indican información pendiente de confirmación. Los documentos Markdown conservan la referencia técnica de primera entrega; algunos de sus enlaces internos apuntan a archivos no suministrados.
+No publicar sin revisar datos finales, evidencia y permisos de las imágenes.
