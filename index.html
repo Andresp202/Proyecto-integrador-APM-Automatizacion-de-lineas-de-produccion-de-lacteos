@@ -1800,6 +1800,15 @@ finalSec('Ciclo de la empacadora',
   step('Pistón','Empuja la caja llena hacia la banda 3 (S4).')+
   step('Salida','La banda 3 la lleva a S5 y una placa, que representa al robot, la retira.')+
   '</div>')+
+finalSec('Sensores y actuadores',
+  ftable(['Elemento','Tipo','Función'],[
+   ['S1','Sensor de haz pasante','Detecta el queso que entra a la empacadora'],
+   ['S2','Sensor de haz pasante','Cuenta los quesos al final de la banda 1 (hasta 20)'],
+   ['S3','Sensor difuso','Detecta la caja vacía en la posición de llenado'],
+   ['S4','Sensor difuso','Confirma que la caja llena llegó a la banda 3'],
+   ['S5','Sensor de haz pasante','Detecta la caja llena al final de la banda 3'],
+   ['M1, M2, M3','Actuador: banda','Mueven las bandas 1, 2 y 3'],
+   ['Pistón','Actuador lineal','Empuja la caja de la banda 2 a la banda 3']]))+
 finalSec('Señales en NX',
   '<div class="nx-split rev"><div>'+fig('sym','Symbol Table de NX MCD: 13 señales.')+'</div>'+
   '<div class="nx-txt"><div class="nx-grp"><h4>Salen de NX · sensores (5)</h4>'+pills(['S1_queso','S2_final','S3_caja_pos','S4_caja_b3','S5_caja_fin'])+'</div>'+
@@ -1812,6 +1821,18 @@ finalSec('Física del modelo',
   plain('Cuerpos y colisiones','Cuerpos rígidos con masa, fricción y rebote: quesos de 0,25 kg y cajas de 0,5 kg.')+
   plain('Bandas y pistón','Bandas con superficie de transporte y un pistón que empuja la caja con una carrera de 380 mm.')+
   plain('Sensores y objetos','Sensores de colisión, generadores de objetos y eliminadores que mantienen la simulación liviana.')+
+  '</div>')+
+finalSec('Pruebas y resultados',
+  '<div class="grid">'+
+  plain('Ciclo','Se esperaban 30 s por caja (2.400 u/h) y en la simulación se observaron de 35 a 40 s.')+
+  plain('Causa','NX corre más lento que el tiempo real y la lógica agrega tiempos no productivos. No es un error de diseño.')+
+  plain('Conteo','El sensor S2 cuenta 20 quesos antes de que el pistón empuje la caja llena.')+
+  '</div>')+
+finalSec('Retos y soluciones',
+  '<div class="grid">'+
+  plain('Pulsos perdidos','NX no alcanzaba a leer pulsos de 0,2 s. Se alargaron a 0,5 s.')+
+  plain('Quesos duplicados','El intervalo de generación debe ser mayor que el pulso. Con 0,6 s cada pulso crea un solo queso.')+
+  plain('Simulación inestable','Apilar 20 quesos por caja la volvía inestable. La caja no lleva quesos físicos: el conteo lo hace S2.')+
   '</div>');
 add('nx','Gemelo digital de la línea de quesos en Siemens NX MCD: tres máquinas modeladas: la empacadora, conectada al control, la moldeadora y la prensadora.',html);
 })();
