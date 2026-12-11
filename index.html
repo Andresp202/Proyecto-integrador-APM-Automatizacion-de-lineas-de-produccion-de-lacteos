@@ -1970,7 +1970,7 @@ var pg=function(id){return document.getElementById('p-'+id)};
 var remove=function(id,sel){$$(sel,pg(id)).forEach(x=>x.remove())};
 var wrapDetails=function(el,title){if(!el)return;var d=document.createElement('details');d.className='card';var sm=document.createElement('summary');sm.textContent=title;d.appendChild(sm);el.before(d);d.appendChild(el)};
 // Reorientar propuesta y evitar afirmaciones antiguas sobre implementación.
-var aportes=pg('empresa').querySelector('#emp-equipo .sub');if(aportes)aportes.textContent='Roles y aportes de la primera entrega; actualizar contribuciones finales de cada integrante.';
+var aportes=pg('empresa').querySelector('#emp-equipo .sub');if(aportes)aportes.remove();
 var ar=pg('arquitectura');
 $$('.sec',ar).forEach(el=>{var h=el.querySelector('h2');if(h&&h.textContent.trim()==='Tecnologías')el.remove();});
 var asec=$$('.sec',ar);asec.forEach(el=>{var h=el.querySelector('h2');if(h&&/Modelo físico|Modelo procedimental|Recetas|Cuellos de botella/.test(h.textContent)){var tx=h.textContent,cb=/Cuellos/.test(tx),m88=/Modelo físico|Modelo procedimental|Recetas/.test(tx);wrapDetails(el,cb?tx:tx+' · situación inicial y propuesta');if(cb||/Modelo/.test(tx))el.parentNode.open=true}});
